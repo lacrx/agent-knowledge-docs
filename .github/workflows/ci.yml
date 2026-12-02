@@ -1,0 +1,19 @@
+# Calls the shared workflows in lacrx/ci. The steps live there; this file only says which
+# ones this repository runs and with what. Spec: vault claude-brain/specs/2026-12-02-central-ci.md.
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  spec-gate:
+    uses: lacrx/ci/.github/workflows/spec-gate.yml@main
+  kb-docs:
+    uses: lacrx/ci/.github/workflows/kb-docs.yml@main
